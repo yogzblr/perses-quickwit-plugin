@@ -1,0 +1,17 @@
+{
+  "kind": "QuickwitDatasource",
+  "spec": {
+    "proxy": {
+      "kind": "HTTPProxy",
+      "spec": {
+        "url": "http://quickwit:7280",
+        "headers": {
+          "X-Custom-Header": "value"
+        }
+      }
+    },
+    "defaultIndex": "logs-*",
+    "timeField": "timestamp",
+    "timeout": 30
+  }
+}

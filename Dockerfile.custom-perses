@@ -1,0 +1,46 @@
+# Stage 1: Build the plugin
+FROM node:18-alpine AS plugin-builder
+
+WORKDIR /plugin
+
+# Copy package files
+COPY package.json package-lock.json* ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Build the plugin
+RUN npm run build
+
+# Create plugin archive
+RUN mkdir -p /plugin-dist && \
+    tar -czf /plugin-dist/quickwit-plugin.tar.gz \
+    dist/ \
+    schemas/ \
+    package.json
+
+# Stage 2: Create custom Perses image with plugin
+FROM persesdev/perses:v0.51.0
+
+# Create plugin directory
+RUN mkdir -p /etc/perses/plugins/quickwit
+
+# Copy plugin from builder stage
+COPY --from=plugin-builder /plugin-dist/quickwit-plugin.tar.gz /tmp/
+
+# Extract plugin
+RUN tar -xzf /tmp/quickwit-plugin.tar.gz -C /etc/perses/plugins/quickwit && \
+    rm /tmp/quickwit-plugin.tar.gz
+
+# Set plugin path environment variable
+ENV PERSES_PLUGIN_PATH=/etc/perses/plugins
+
+# Expose Perses port
+EXPOSE 8080
+
+# Use default Perses entrypoint
+ENTRYPOINT ["/bin/perses"]
+CMD ["--config=/etc/perses/config.yaml"]

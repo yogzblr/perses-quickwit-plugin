@@ -1,0 +1,23 @@
+{
+  "kind": "QuickwitTimeSeriesQuery",
+  "spec": {
+    "datasource": {
+      "kind": "QuickwitDatasource",
+      "name": "quickwit-prod"
+    },
+    "index": "logs-*",
+    "timeField": "timestamp",
+    "metric": {
+      "type": "count",
+      "label": "Log Count"
+    },
+    "groupBy": {
+      "field": "level",
+      "limit": 10
+    },
+    "query": {
+      "match_all": {}
+    },
+    "interval": "auto"
+  }
+}
