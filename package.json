@@ -1,0 +1,55 @@
+{
+  "name": "@perses/quickwit-plugin",
+  "version": "0.1.0",
+  "description": "Quickwit datasource plugin for Perses with proxy mode support",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "schemas"
+  ],
+  "scripts": {
+    "build": "rsbuild build",
+    "dev": "rsbuild dev",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx"
+  },
+  "keywords": [
+    "perses",
+    "plugin",
+    "quickwit",
+    "datasource",
+    "observability",
+    "logs",
+    "search"
+  ],
+  "author": "Perses Contributors",
+  "license": "Apache-2.0",
+  "peerDependencies": {
+    "@perses-dev/plugin-system": "^0.51.0",
+    "@perses-dev/components": "^0.51.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "@perses-dev/plugin-system": "^0.51.0",
+    "@perses-dev/components": "^0.51.0",
+    "@rsbuild/core": "^1.0.0",
+    "@rsbuild/plugin-react": "^1.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "eslint-plugin-react": "^7.33.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.0",
+    "@emotion/styled": "^11.11.0"
+  }
+}

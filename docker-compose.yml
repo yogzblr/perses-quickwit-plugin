@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  perses:
+    build:
+      context: .
+      dockerfile: Dockerfile.custom-perses
+    image: perses-with-quickwit:latest
+    container_name: perses
+    ports:
+      - "8080:8080"  # Exposed to host - accessible from browser
+    environment:
+      - PERSES_PLUGIN_PATH=/etc/perses/plugins
+    volumes:
+      - ./perses-config.yaml:/etc/perses/config.yaml:ro
+      - perses-data:/var/lib/perses
+    networks:
+      - internal
+    depends_on:
+      - quickwit
+    restart: unless-stopped
+
+  quickwit:
+    image: quickwit/quickwit:latest
+    container_name: quickwit
+    # NOTE: Only expose internally, NOT to host (no ports: mapping)
+    # This is the security benefit of proxy mode - Quickwit is not accessible from outside
+    expose:
+      - "7280"
+    networks:
+      - internal
+    environment:
+      - QW_CLUSTER_ID=quickwit-cluster
+      - QW_LISTEN_ADDRESS=0.0.0.0
+      # CORS not needed in proxy mode since browser never connects directly
+    volumes:
+      - quickwit-data:/quickwit/qwdata
+      - quickwit-config:/quickwit/config
+    command: run
+    restart: unless-stopped
+
+  # Optional: Sample log generator for testing
+  log-generator:
+    image: mingrammer/flog:latest
+    container_name: log-generator
+    networks:
+      - internal
+    command: |
+      -f json
+      -l
+      -d 1s
+      -n 0
+    restart: unless-stopped
+    depends_on:
+      - quickwit
+
+networks:
+  internal:
+    driver: bridge
+    name: quickwit-perses-network
+
+volumes:
+  perses-data:
+    name: perses-data
+  quickwit-data:
+    name: quickwit-data
+  quickwit-config:
+    name: quickwit-config

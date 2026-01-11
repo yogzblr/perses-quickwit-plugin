@@ -1,0 +1,31 @@
+{
+  "kind": "QuickwitLogQuery",
+  "spec": {
+    "datasource": {
+      "kind": "QuickwitDatasource",
+      "name": "quickwit-prod"
+    },
+    "index": "logs-*",
+    "query": {
+      "match": {
+        "message": "error"
+      }
+    },
+    "timeField": "timestamp",
+    "size": 100,
+    "sort": [
+      {
+        "timestamp": {
+          "order": "desc"
+        }
+      }
+    ],
+    "filters": [
+      {
+        "field": "level",
+        "operator": "=",
+        "value": "ERROR"
+      }
+    ]
+  }
+}
